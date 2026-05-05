@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/BookMyStayApp/BookMyStayApp.iml" filepath="$PROJECT_DIR$/BookMyStayApp/BookMyStayApp.iml" />
+      <module fileurl="file://$PROJECT_DIR$/RA564.iml" filepath="$PROJECT_DIR$/RA564.iml" />
+      <module fileurl="file://$PROJECT_DIR$/TrainConsistManagementApp/TrainConsistManagementApp.iml" filepath="$PROJECT_DIR$/TrainConsistManagementApp/TrainConsistManagementApp.iml" />
+    </modules>
+  </component>
+</project>
