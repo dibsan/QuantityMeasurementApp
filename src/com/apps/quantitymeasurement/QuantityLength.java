@@ -1,45 +1,31 @@
-package com.apps.quantitymeasurement;
-
 public class QuantityLength {
 
     private final double value;
     private final LengthUnit unit;
-
     private static final double EPSILON = 1e-6;
 
     public QuantityLength(double value, LengthUnit unit) {
-        if (!Double.isFinite(value)) {
-            throw new IllegalArgumentException("Invalid value");
-        }
-        if (unit == null) {
-            throw new IllegalArgumentException("Unit cannot be null");
+        if (unit == null || !Double.isFinite(value)) {
+            throw new IllegalArgumentException("Invalid input");
         }
         this.value = value;
         this.unit = unit;
     }
 
-    public double toBase() {
-        return unit.toBase(value);
+    public QuantityLength convertTo(LengthUnit target) {
+        double base = unit.toBase(value);
+        double converted = target.fromBase(base);
+        return new QuantityLength(converted, target);
     }
 
-    public QuantityLength convertTo(LengthUnit targetUnit) {
-        if (targetUnit == null) {
-            throw new IllegalArgumentException("Target unit cannot be null");
-        }
-        double base = this.toBase();
-        double converted = targetUnit.fromBase(base);
-        return new QuantityLength(converted, targetUnit);
+    public QuantityLength add(QuantityLength other) {
+        return add(other, this.unit);
     }
 
-    public QuantityLength add(QuantityLength other, LengthUnit targetUnit) {
-        if (other == null || targetUnit == null) {
-            throw new IllegalArgumentException("Invalid input");
-        }
-
-        double sumBase = this.toBase() + other.toBase();
-        double result = targetUnit.fromBase(sumBase);
-
-        return new QuantityLength(result, targetUnit);
+    public QuantityLength add(QuantityLength other, LengthUnit target) {
+        double sumBase = unit.toBase(value) + other.unit.toBase(other.value);
+        double result = target.fromBase(sumBase);
+        return new QuantityLength(result, target);
     }
 
     @Override
@@ -49,12 +35,14 @@ public class QuantityLength {
 
         QuantityLength other = (QuantityLength) obj;
 
-        double diff = Math.abs(this.toBase() - other.toBase());
-        return diff < EPSILON;
+        double thisBase = unit.toBase(value);
+        double otherBase = other.unit.toBase(other.value);
+
+        return Math.abs(thisBase - otherBase) < EPSILON;
     }
 
     @Override
     public String toString() {
-        return "Quantity(" + value + ", " + unit + ")";
+        return value + " " + unit;
     }
 }

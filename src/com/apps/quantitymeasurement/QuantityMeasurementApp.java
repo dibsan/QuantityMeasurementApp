@@ -1,19 +1,37 @@
-package com.apps.quantitymeasurement;
-
 public class QuantityMeasurementApp {
+
+    public static <U extends IMeasurable> void demonstrateEquality(
+            Quantity<U> q1, Quantity<U> q2) {
+
+        System.out.println(q1 + " == " + q2 + " ? " + q1.equals(q2));
+    }
+
+    public static <U extends IMeasurable> void demonstrateConversion(
+            Quantity<U> q, U target) {
+
+        System.out.println(q + " → " + q.convertTo(target));
+    }
+
+    public static <U extends IMeasurable> void demonstrateAddition(
+            Quantity<U> q1, Quantity<U> q2, U target) {
+
+        System.out.println(q1 + " + " + q2 + " = " + q1.add(q2, target));
+    }
 
     public static void main(String[] args) {
 
-        QuantityLength q1 = new QuantityLength(1.0, LengthUnit.FEET);
-        QuantityLength q2 = new QuantityLength(12.0, LengthUnit.INCHES);
+        Quantity<LengthUnit> l1 = new Quantity<>(1.0, LengthUnit.FEET);
+        Quantity<LengthUnit> l2 = new Quantity<>(12.0, LengthUnit.INCHES);
 
-        // Conversion
-        System.out.println(q1.convertTo(LengthUnit.INCHES));
+        demonstrateEquality(l1, l2);
+        demonstrateConversion(l1, LengthUnit.INCHES);
+        demonstrateAddition(l1, l2, LengthUnit.FEET);
 
-        // Addition
-        System.out.println(q1.add(q2, LengthUnit.FEET));
+        Quantity<WeightUnit> w1 = new Quantity<>(1.0, WeightUnit.KILOGRAM);
+        Quantity<WeightUnit> w2 = new Quantity<>(1000.0, WeightUnit.GRAM);
 
-        // Equality
-        System.out.println(q1.equals(q2));
+        demonstrateEquality(w1, w2);
+        demonstrateConversion(w1, WeightUnit.GRAM);
+        demonstrateAddition(w1, w2, WeightUnit.KILOGRAM);
     }
 }
