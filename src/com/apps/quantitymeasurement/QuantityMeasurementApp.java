@@ -1,19 +1,19 @@
 package com.apps.quantitymeasurement;
 
-public enum LengthUnit {
+public class QuantityMeasurementApp {
 
-    FEET(1.0),
-    INCH(1.0 / 12),
-    YARDS(3.0),                 // 1 yard = 3 feet
-    CENTIMETERS(0.0328084);     // 1 cm = 0.0328084 feet
+    public static void main(String[] args) {
 
-    private final double toFeet;
+        System.out.println("1 Feet -> Inches: " +
+                QuantityLength.convert(1.0, LengthUnit.FEET, LengthUnit.INCH));
 
-    LengthUnit(double toFeet) {
-        this.toFeet = toFeet;
-    }
+        System.out.println("3 Yards -> Feet: " +
+                QuantityLength.convert(3.0, LengthUnit.YARDS, LengthUnit.FEET));
 
-    public double toFeet(double value) {
-        return value * toFeet;
+        System.out.println("36 Inches -> Yards: " +
+                QuantityLength.convert(36.0, LengthUnit.INCH, LengthUnit.YARDS));
+
+        System.out.println("1 CM -> Inches: " +
+                QuantityLength.convert(1.0, LengthUnit.CENTIMETERS, LengthUnit.INCH));
     }
 }

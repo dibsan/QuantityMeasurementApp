@@ -1,8 +1,11 @@
 package com.apps.quantitymeasurement;
 
 public enum LengthUnit {
+
     FEET(1.0),
-    INCH(1.0 / 12.0);
+    INCH(1.0 / 12),
+    YARDS(3.0),
+    CENTIMETERS(0.0328084);
 
     private final double toFeet;
 
@@ -10,7 +13,11 @@ public enum LengthUnit {
         this.toFeet = toFeet;
     }
 
-    public double toBase(double value) {
+    public double toFeet(double value) {
         return value * toFeet;
+    }
+
+    public double fromFeet(double feetValue) {
+        return feetValue / toFeet;
     }
 }
